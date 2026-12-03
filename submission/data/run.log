@@ -1,0 +1,125 @@
+[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠸ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠼ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠦ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠧ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠏ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest [K
+pulling 60e05f210007: 100% ▕██████████████████▏ 4.7 GB                         [K
+pulling 66b9ea09bd5b: 100% ▕██████████████████▏   68 B                         [K
+pulling 1e65450c3067: 100% ▕██████████████████▏ 1.6 KB                         [K
+pulling 832dd9e00a68: 100% ▕██████████████████▏  11 KB                         [K
+pulling d9bb33f27869: 100% ▕██████████████████▏  487 B                         [K
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+seed  103 #2 suffix  FAIL t=3  visible: misses A-example '110100000'  (136.24s)
+seed  104 #0 code    FAIL t=3  hidden: matches 7/25 held-out negatives, e.g. 'ZK-7683'  (64.05s)
+seed  104 #1 code    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (8.87s)
+seed  104 #2 code    FAIL t=3  visible: misses A-example 'MK-020'  (66.8s)
+seed  105 #0 date    PASS t=2  PASS: all 6+6 visible and 25+25 hidden checks  (58.58s)
+seed  105 #1 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (34.84s)
+seed  105 #2 date    PASS t=2  PASS: all 6+6 visible and 25+25 hidden checks  (54.09s)
+seed  106 #0 file    PASS t=3  PASS: all 6+6 visible and 25+25 hidden checks  (135.65s)
+seed  106 #1 file    PASS t=3  PASS: all 6+6 visible and 25+25 hidden checks  (59.53s)
+seed  106 #2 file    FAIL t=3  visible: misses A-example 'bk_q.csv'  (50.71s)
+seed  107 #0 hex     FAIL t=3  format: no 'REGEX:' line  (48.47s)
+seed  107 #1 hex     FAIL t=3  visible: misses A-example '#df94d3'  (64.39s)
+seed  107 #2 hex     FAIL t=3  compile: global flags not at the start of the expression at   (54.68s)
+seed  108 #0 money   PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (18.91s)
+seed  108 #1 money   FAIL t=3  visible: misses A-example '4.639.952đ'  (82.65s)
+seed  108 #2 money   FAIL t=3  visible: misses A-example '4.639.952đ'  (37.57s)
+seed  109 #0 phone   FAIL t=3  compile: nothing to repeat at position 0  (52.9s)
+seed  109 #1 phone   FAIL t=3  compile: nothing to repeat at position 0  (39.27s)
+seed  109 #2 phone   FAIL t=3  format: no 'REGEX:' line  (69.32s)
+seed  110 #0 repeat  FAIL t=3  visible: misses A-example 'ththmzth'  (38.54s)
+seed  110 #1 repeat  FAIL t=3  visible: misses A-example 'ththmzth'  (70.56s)
+seed  110 #2 repeat  PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (18.39s)
+seed  111 #0 suffix  FAIL t=3  visible: misses A-example '11011'  (107.99s)
+seed  111 #1 suffix  FAIL t=3  compile: nothing to repeat at position 7  (54.11s)
+seed  111 #2 suffix  FAIL t=3  visible: misses A-example '11011'  (53.2s)
+seed  112 #0 code    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (24.87s)
+seed  112 #1 code    FAIL t=3  visible: misses A-example 'WON_25387'  (4.93s)
+seed  112 #2 code    FAIL t=3  visible: matches B-example 'NM_39215'  (46.75s)
+seed  113 #0 date    FAIL t=3  compile: nothing to repeat at position 0  (85.45s)
+seed  113 #1 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (13.42s)
+seed  113 #2 date    FAIL t=3  compile: missing ), unterminated subpattern at position 1  (103.74s)
+seed  114 #0 file    FAIL t=3  visible: matches B-example 'log_.pdf'  (59.7s)
+seed  114 #1 file    FAIL t=3  visible: misses A-example 'log_pdj777.png'  (77.73s)
+seed  114 #2 file    FAIL t=3  hidden: matches 12/25 held-out negatives, e.g. 'log_7LAT53X.  (14.29s)
+seed  115 #0 hex     FAIL t=3  visible: matches B-example '#8A1419'  (71.42s)
+seed  115 #1 hex     PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (19.11s)
+seed  115 #2 hex     FAIL t=3  visible: matches B-example '#8A1419'  (9.35s)
+seed  116 #0 money   FAIL t=3  format: no 'REGEX:' line  (106.66s)
+seed  116 #1 money   FAIL t=3  visible: misses A-example '775.385.526 VND'  (105.69s)
+seed  116 #2 money   FAIL t=3  visible: matches B-example '43.04.726 VND'  (106.32s)
+seed  117 #0 phone   FAIL t=3  visible: matches B-example '0448097504'  (57.11s)
+seed  117 #1 phone   FAIL t=3  visible: matches B-example '0448097504'  (67.99s)
+seed  117 #2 phone   FAIL t=3  compile: nothing to repeat at position 16  (32.38s)
+seed  118 #0 repeat  FAIL t=3  hidden: misses 6/25 held-out positives, e.g. 'fjfjfjwuwufj'  (93.74s)
+seed  118 #1 repeat  FAIL t=3  visible: misses A-example 'wu'  (67.68s)
+seed  118 #2 repeat  FAIL t=3  visible: misses A-example 'fjwuwu'  (84.79s)
+seed  119 #0 suffix  FAIL t=3  visible: misses A-example '011010'  (88.09s)
+seed  119 #1 suffix  FAIL t=3  visible: matches B-example '0100'  (13.87s)
+seed  119 #2 suffix  FAIL t=3  compile: multiple repeat at position 17  (106.85s)
+seed  120 #0 code    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (37.98s)
+seed  120 #1 code    FAIL t=3  visible: matches B-example 'WN_4648'  (38.03s)
+seed  120 #2 code    PASS t=2  PASS: all 6+6 visible and 25+25 hidden checks  (39.14s)
+seed  121 #0 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (32.88s)
+seed  121 #1 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (20.86s)
+seed  121 #2 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (31.98s)
+seed  122 #0 file    FAIL t=3  compile: nothing to repeat at position 0  (60.72s)
+seed  122 #1 file    FAIL t=3  hidden: matches 7/25 held-out negatives, e.g. 'log_4X.txt'  (74.16s)
+seed  122 #2 file    FAIL t=3  visible: misses A-example 'log_xo.txt'  (8.69s)
+seed  123 #0 hex     FAIL t=3  visible: matches B-example '#ac2ec'  (20.55s)
+seed  123 #1 hex     FAIL t=3  visible: matches B-example '#f8'  (48.42s)
+seed  123 #2 hex     FAIL t=3  visible: misses A-example '#1caa15'  (73.9s)
+seed  124 #0 money   FAIL t=3  visible: misses A-example '6.159.799d'  (41.32s)
+seed  124 #1 money   FAIL t=3  visible: misses A-example '6.159.799d'  (100.14s)
+seed  124 #2 money   FAIL t=3  compile: missing ), unterminated subpattern at position 25  (64.6s)
+seed  125 #0 phone   FAIL t=3  visible: matches B-example '0916800925'  (52.12s)
+seed  125 #1 phone   FAIL t=3  visible: matches B-example '0916800925'  (58.55s)
+seed  125 #2 phone   FAIL t=3  visible: matches B-example '0916800925'  (79.81s)
+seed  126 #0 repeat  FAIL t=3  compile: missing ), unterminated subpattern at position 1  (151.97s)
+seed  126 #1 repeat  FAIL t=3  visible: misses A-example 'sbsbsbto'  (100.82s)
+seed  126 #2 repeat  FAIL t=3  compile: multiple repeat at position 45  (96.5s)
+seed  127 #0 suffix  FAIL t=3  visible: misses A-example '010100'  (8.67s)
+seed  127 #1 suffix  FAIL t=3  visible: matches B-example '00010'  (14.84s)
+seed  127 #2 suffix  FAIL t=3  visible: misses A-example '101100'  (44.89s)
+seed  128 #0 code    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (33.73s)
+seed  128 #1 code    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (31.47s)
+seed  128 #2 code    FAIL t=3  visible: misses A-example 'EP_0258'  (102.13s)
+seed  129 #0 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (23.26s)
+seed  129 #1 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (25.66s)
+seed  129 #2 date    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (21.98s)
+seed  130 #0 file    PASS t=1  PASS: all 6+6 visible and 25+25 hidden checks  (50.64s)
+seed  130 #1 file    FAIL t=3  visible: matches B-example 'bk_XEZX.csv'  (101.87s)
+seed  130 #2 file    FAIL t=3  visible: matches B-example 'bk_.txt'  (98.9s)
+seed  131 #0 hex     FAIL t=3  visible: misses A-example '#2c90c3'  (113.58s)
+seed  131 #1 hex     FAIL t=3  visible: misses A-example '#357'  (65.7s)
+seed  131 #2 hex     FAIL t=3  visible: misses A-example '#357'  (152.46s)
+# Stats for data/attempts.jsonl
+
+Total episodes 96, kept 23, rejected 72, duplicate PASS dropped 1.
+
+## qwen2.5-coder:7b
+
+- episodes: 96 (32 tasks x {3: 32} episodes/task, up to 3 turns, temperature 0.8)
+- PASS: 24/96 = 25.0% (on turn 1: 19/96 = 19.8%)
+- tasks with >=1 PASS: 15/32; with both PASS and FAIL: 12/32
+- kept after dedupe: 23 (dropped 1 duplicate regexes)
+
+| family | episodes | PASS | pass rate |
+|---|--:|--:|--:|
+| code | 12 | 6 | 50% |
+| date | 12 | 10 | 83% |
+| file | 12 | 3 | 25% |
+| hex | 12 | 1 | 8% |
+| money | 12 | 2 | 17% |
+| phone | 12 | 1 | 8% |
+| repeat | 12 | 1 | 8% |
+| suffix | 12 | 0 | 0% |
+
+PASS by turn: turn 1: 19, turn 2: 3, turn 3: 2
+
+| reason of last turn (FAIL) | episodes |
+|---|--:|
+| visible | 51 |
+| compile | 13 |
+| format | 4 |
+| hidden | 4 |
+
