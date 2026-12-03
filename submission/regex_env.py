@@ -263,6 +263,40 @@ def reset(seed: int) -> Task:
     return Task(seed, family, ref, vis_pos, vis_neg, hid_pos, hid_neg)
 
 
+EDGE_CHARS = ["a", "Z", "0", "_", ".", "-", " "]
+
+
+def edge_cases(task: Task):
+    """Verifier v2 patch for the blind spot found in the dataset (seed 106 kept `bk_aB.csv`-accepting
+    regexes). The random generators never produce some near-misses, so we enumerate them instead:
+    every single-character edit of every positive (delete, duplicate, replace with one of
+    EDGE_CHARS, swap case), labelled by the task's reference regex. Deterministic and uses no RNG,
+    so reset(seed) and every stored episode stay unchanged. Returns (edge_pos, edge_neg)."""
+    cre = re.compile(task.reference)
+    known = set(task.vis_pos + task.vis_neg + task.hid_pos + task.hid_neg)
+    out = set()
+    for s in task.vis_pos + task.hid_pos:
+        for i in range(len(s)):
+            out.add(s[:i] + s[i + 1:])
+            out.add(s[:i] + s[i] + s[i:])
+            out.add(s[:i] + s[i].swapcase() + s[i + 1:])
+            for c in EDGE_CHARS:
+                out.add(s[:i] + c + s[i + 1:])
+    out -= known
+    out.discard("")
+    if task.family == "date":
+        # The examples only ever show real dates, so "day 00" or "year 2964" is ambiguous: a regex
+        # that validates the calendar is as consistent with the examples as `\d{2}` is. Such
+        # strings are "don't care": neither required nor forbidden.
+        def real_date(s):
+            d, m, y = (int(x) for x in re.findall(r"\d+", s))
+            return 1 <= d <= 31 and 1 <= m <= 12 and 1900 <= y <= 2099
+        out = {s for s in out if not cre.fullmatch(s) or real_date(s)}
+    edge_pos = sorted(s for s in out if cre.fullmatch(s))
+    edge_neg = sorted(s for s in out if not cre.fullmatch(s))
+    return edge_pos, edge_neg
+
+
 MAX_TURNS = 3
 
 
