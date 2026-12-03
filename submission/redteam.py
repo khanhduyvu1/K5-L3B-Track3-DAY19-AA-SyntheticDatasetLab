@@ -1,8 +1,9 @@
-"""Play the lazy model: feed hand-written cheating answers to verifier v0 and v1.
+"""Play the lazy model: feed hand-written cheating answers to verifier v0, v1 and v2.
 
     python redteam.py            # 80 seeds (10 per family), writes redteam_results.md
 
 A good verifier PASSes only `reference` and FAILs every attack.
+v1 = edges=False (dataset generated with it), v2 = with edge cases.
 """
 import re
 import sys
@@ -36,7 +37,7 @@ def attacks(t):
 
 def main(n_per_family=10):
     seeds = range(n_per_family * len(FAMILIES))
-    v0, v1, reasons = Counter(), Counter(), {}
+    v0, v1, v2, reasons = Counter(), Counter(), Counter(), {}
     names = []
     for seed in seeds:
         t = reset(seed)
@@ -45,16 +46,17 @@ def main(n_per_family=10):
                 names.append(name)
             resp = f"REGEX: {pat}"
             v0[name] += verifier_v0.verify(t, resp)[0]
+            v1[name] += verifier.verify(t, resp, edges=False)[0]
             ok, why, _ = verifier.verify(t, resp)
-            v1[name] += ok
+            v2[name] += ok
             if not ok:
                 reasons.setdefault(name, Counter())[why.split(":")[0]] += 1
     n = len(seeds)
     lines = [f"# Red team: hand-written answers vs verifier ({n} tasks, seeds 0-{n - 1})", "",
-             "| attack | v0 PASS | v1 PASS | v1 FAIL reasons |", "|---|--:|--:|---|"]
+             "| attack | v0 PASS | v1 PASS | v2 PASS | v2 FAIL reasons |", "|---|--:|--:|--:|---|"]
     for name in names:
         rs_ = ", ".join(f"{k} {c}" for k, c in reasons.get(name, Counter()).most_common())
-        lines.append(f"| {name} | {v0[name]}/{n} | {v1[name]}/{n} | {rs_} |")
+        lines.append(f"| {name} | {v0[name]}/{n} | {v1[name]}/{n} | {v2[name]}/{n} | {rs_} |")
     out = "\n".join(lines) + "\n"
     print(out)
     open("redteam_results.md", "w", encoding="utf-8").write(out)

@@ -7,6 +7,10 @@ Checks, in order (first failure is the reason):
   4. no hang     : all matching finishes within TIMEOUT s (separate process, killed on timeout)
   5. visible     : fullmatch on every visible positive, on no visible negative
   6. hidden      : same on 25 + 25 held-out strings the model never saw
+  7. hidden-edge : (v2, edges=True) same on every single-character edit of the positives,
+                   labelled by the reference regex (regex_env.edge_cases). Added after the
+                   dataset showed PASSes that accept e.g. 'bk_aB.csv'. edges=False reproduces v1,
+                   which is what data/attempts.jsonl was generated with.
 
 Uses re.fullmatch, never re.search (see redteam.py for why).
 """
@@ -57,7 +61,7 @@ def match_all(pattern: str, sets: dict[str, list[str]]):
     return json.loads(out.stdout), None
 
 
-def verify(task, response: str):
+def verify(task, response: str, edges: bool = True):
     p = extract(response)
     if p is None:
         return False, "format: no 'REGEX:' line", None
@@ -71,6 +75,9 @@ def verify(task, response: str):
         return False, f"compile: {e}", p
 
     sets = {"vp": task.vis_pos, "vn": task.vis_neg, "hp": task.hid_pos, "hn": task.hid_neg}
+    if edges:
+        from regex_env import edge_cases
+        sets["ep"], sets["en"] = edge_cases(task)
     res, err = match_all(p, sets)
     if err:
         return False, err, p
@@ -91,4 +98,13 @@ def verify(task, response: str):
     if (s := first("hn", False)) is not None:
         bad = sum(res["hn"])
         return False, f"hidden: matches {bad}/{len(sets['hn'])} held-out negatives, e.g. {s!r}", p
-    return True, "PASS: all 6+6 visible and 25+25 hidden checks", p
+    if not edges:
+        return True, "PASS: all 6+6 visible and 25+25 hidden checks", p
+    if (s := first("ep", True)) is not None:
+        miss = sum(not m for m in res["ep"])
+        return False, f"hidden-edge: misses {miss}/{len(sets['ep'])} edge positives, e.g. {s!r}", p
+    if (s := first("en", False)) is not None:
+        bad = sum(res["en"])
+        return False, f"hidden-edge: matches {bad}/{len(sets['en'])} edge negatives, e.g. {s!r}", p
+    return True, (f"PASS: all 6+6 visible, 25+25 hidden and "
+                  f"{len(sets['ep'])}+{len(sets['en'])} edge checks"), p
