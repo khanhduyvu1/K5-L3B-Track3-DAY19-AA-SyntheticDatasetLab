@@ -6,7 +6,7 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): VuDuyKhanh
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): AA
 - Lớp: `L3B`
 - Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): thư mục [submission/](submission/) trong repo này, đọc [submission/README.md](submission/README.md) trước
 - Task nhóm chọn: viết regex Python từ ví dụ khớp / không khớp (8 họ task), verifier chấm bằng `fullmatch` trên ví dụ hiện và ví dụ ẩn
